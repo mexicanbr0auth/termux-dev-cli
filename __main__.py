@@ -22,5 +22,6 @@ while True:
         print(stop)
     elif menu == "4":
         print("EXITING... 👋")
+        exit(0)
 
 
