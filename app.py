@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from re import sub
 import subprocess
 
 
@@ -33,6 +34,16 @@ class SshFtpServices(ServicesManager):
         subprocess.run(["sshd", f"-p {port}"])
         return f"SSH SERVICE STARTED ON PORT {port}"
     def stopService(self):
-        pass
+        select = input("Stop Ssh or Ftp: ").lower()
+        if select == "ssh":
+            subprocess.run(["pkill", "-f sshd"])
+            print("SSHD KILLED")
+        elif select == "ftp":
+            subprocess.run(["pkill", "-f ftp"])
+            print("FTP KILLED")
+        else:
+            return f"Invalid Command: {select}"
+
+            
 
 
