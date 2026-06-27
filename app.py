@@ -1,5 +1,7 @@
+from _typeshed import ProfileFunction
 from abc import ABC, abstractmethod
 import subprocess
+from typing_extensions import IntVar
 
 class ServicesManager(ABC):
     def __init__(self) -> None:
@@ -25,7 +27,7 @@ class SshFtpServices(ServicesManager):
         instaled_services = subprocess.run(cmd_pkg, shell=True, capture_output=True, text=True)
         
         if "openssh" in instaled_services.stdout and "ftp" in instaled_services.stdout:
-            print("SERVICES INSTALLED") 
+            return "SERVICES INSTALLED" 
         else:
             return "SERVICES NOT INSTALLED"
 
@@ -50,4 +52,47 @@ class SshFtpServices(ServicesManager):
             print("FTP KILLED")
         else:
             return f"Invalid Command: {select}"
+class VpnTunnelGamesServer(ServicesManager):
+    def checkStatus(self):
+        cmd_pkg = "pkg list-installed | grep -E 'tor|cloudflared|zerotier-one|nginx'"
+        instaled_services = subprocess.run(cmd_pkg, shell=True, capture_output=True, text=True)
+        if "tor" in instaled_services.stdout and "cloudflared" in instaled_services and "zerotier-one" in instaled_services and "nginx" in instaled_services:
+            print("SERVICES INSTALLED")
+        else:
+            print("SERVICES NOT INSTALLED")
+        
+        check = subprocess.run(["ps", "-e"], capture_output=True, text=True)
+
+        if "tor" in check.stdout and "cloudflared" in check.stdout and "zerotier-one" in check.stdout and "nginx" in check.stdout:
+            return "SERVICES RUNNING: tor|cloudflared|zerotier-one|nginx"
+        else:
+            return "SERVICES NOT RUNNING: tor|cloudflared|zerotier-one|nginx"
+    def startService(self):
+        select = input("""
+                       -1 START ALL SERVICES 
+                       -2 START ANY SERVICE 
+                       -3 EXIT
+                       """)
+        if select == "1":
+            #subprocess.run(None )
+        elif select == "2":
+            service_name = input("Service Name For Start:")
+            #subprocess.run([f"{service_name}"])
+            #return f"SERVICE {service_name} STARTED"
+        elif select == "3":
+            return "EXITING..."
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
 
